@@ -73,8 +73,11 @@ StampFrame class >> command [
 
 { #category : #accessing }
 StampFrame class >> concreteSubclassForType: command [
+	"The command read from the wire is a String, the frame classes answer Symbols: compare by content. Without sameContentAs:, convert once before the loop instead (aCommand := command asSymbol) and compare with =."
+
 	^ self allSubclasses
-		detect: [ :subClass | subClass command = command ]
+		detect: [ :subClass | 
+			subClass command sameContentAs: command ]
 		ifNone: [ self error: 'Unrecognized command' ]
 ]
 

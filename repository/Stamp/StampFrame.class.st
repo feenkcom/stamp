@@ -128,7 +128,9 @@ StampFrame >> headerAt: headerName put: headerValue [
 
 { #category : #accessing }
 StampFrame >> headers [
-	^ headers ifNil: [ headers := SmallDictionary new ]
+	"Header names are Strings when read from the wire and Symbols when set by the frame accessors: compare them by content."
+
+	^ headers ifNil: [ headers := GtStringContentOrderedDictionary new ]
 ]
 
 { #category : #printing }

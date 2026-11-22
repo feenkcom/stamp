@@ -73,8 +73,11 @@ StampFrame class >> command [
 
 { #category : #accessing }
 StampFrame class >> concreteSubclassForType: command [
+	"The command read from the wire is a String, the frame classes answer Symbols: compare by content. Without sameContentAs:, convert once before the loop instead (aCommand := command asSymbol) and compare with =."
+
 	^ self allSubclasses
-		detect: [ :subClass | subClass command = command ]
+		detect: [ :subClass | 
+			subClass command sameContentAs: command ]
 		ifNone: [ self error: 'Unrecognized command' ]
 ]
 
@@ -128,7 +131,9 @@ StampFrame >> headerAt: headerName put: headerValue [
 
 { #category : #accessing }
 StampFrame >> headers [
-	^ headers ifNil: [ headers := SmallDictionary new ]
+	"Header names are Strings when read from the wire and Symbols when set by the frame accessors: compare them by content."
+
+	^ headers ifNil: [ headers := GtStringContentOrderedDictionary new ]
 ]
 
 { #category : #printing }

@@ -28,7 +28,7 @@ StampSubscribeFrame >> ack [
 { #category : #accessing }
 StampSubscribeFrame >> ack: string [
 	<doc: 'See #autoAck, #clientAck and #clientIndividualAck'>
-	self assert: (#(#auto #client #'client-individual') includes: string).
+	self assert: (#('auto' 'client' 'client-individual') includes: string asString).
 	self headerAt: #ack put: string
 ]
 
@@ -77,9 +77,9 @@ StampSubscribeFrame >> id: string [
 
 { #category : #accessing }
 StampSubscribeFrame >> persistent [
-	"See #persisten:"
+	"See #persistent:. Header values are Strings: set with printString, or read from the wire"
 	
-	^ (self headerAt: #persistent ifAbsent: [ #false ]) = #true
+	^ (self headerAt: #persistent ifAbsent: [ 'false' ]) = 'true'
 ]
 
 { #category : #accessing }

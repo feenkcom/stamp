@@ -71,7 +71,9 @@ StampMessageFrame >> nackFrame [
 
 { #category : #accessing }
 StampMessageFrame >> persistent [
-	^ (self headerAt: #persistent ifAbsent: [ #false ]) = #true
+	"Header values are Strings: set with printString, or read from the wire"
+
+	^ (self headerAt: #persistent ifAbsent: [ 'false' ]) = 'true'
 ]
 
 { #category : #accessing }

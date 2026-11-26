@@ -46,9 +46,9 @@ StampSendFrame >> destination: string [
 
 { #category : #accessing }
 StampSendFrame >> persistent [
-	"See #persistent:"
+	"See #persistent:. Header values are Strings: set with printString, or read from the wire"
 	
-	^ (self headerAt: #persistent ifAbsent: [ #false ]) = #true
+	^ (self headerAt: #persistent ifAbsent: [ 'false' ]) = 'true'
 ]
 
 { #category : #accessing }
